@@ -1,8 +1,8 @@
 import React from "react";
 import $ from "jquery";
 
-import logo1 from "../img/male1.png";
-import logo2 from "../img/male.png";
+import logo1 from "../img/nav-profile.jpg";
+import logo2 from "../img/nav-profile.jpg";
 
 class Navbar extends React.Component {
   constructor() {
@@ -16,7 +16,7 @@ class Navbar extends React.Component {
     const nav = $("nav");
     let navHeight = nav.outerHeight();
 
-    $(".navbar-toggler").on("click", function() {
+    $(".navbar-toggler").on("click", function () {
       if (!$("#mainNav").hasClass("navbar-reduce")) {
         $("#mainNav").addClass("navbar-reduce");
       }
@@ -27,7 +27,7 @@ class Navbar extends React.Component {
       offset: navHeight
     });
 
-    $(".js-scroll").on("click", function() {
+    $(".js-scroll").on("click", function () {
       $(".navbar-collapse").collapse("hide");
     });
 
@@ -51,16 +51,14 @@ class Navbar extends React.Component {
       }
     });
 
-    $('a.js-scroll[href*="#"]:not([href="#"])').on("click", function() {
+    $('a.js-scroll[href*="#"]:not([href="#"])').on("click", function () {
       if (
         window.location.pathname.replace(/^\//, "") ===
-          this.pathname.replace(/^\//, "") &&
+        this.pathname.replace(/^\//, "") &&
         window.location.hostname === this.hostname
       ) {
         var target = $(this.hash);
-        target = target.length
-          ? target
-          : $("[name=" + this.hash.slice(1) + "]");
+        target = target.length ? target : $("[name=" + this.hash.slice(1) + "]");
         if (target.length) {
           $("html, body").animate(
             {
@@ -74,7 +72,7 @@ class Navbar extends React.Component {
       }
     });
 
-    $(".js-scroll").on("click", function() {
+    $(".js-scroll").on("click", function () {
       $(".navbar-collapse").collapse("hide");
     });
   }
@@ -85,14 +83,21 @@ class Navbar extends React.Component {
         className="navbar navbar-b navbar-trans navbar-expand-md fixed-top"
         id="mainNav"
       >
-        <div className="container">
+        <div className="container-fluid" style={{ paddingLeft: "2rem", paddingRight: "2rem" }}>
           <a className="navbar-brand js-scroll" href="#page-top">
             <img
               src={this.state.logo}
               alt="logo"
-              style={{ maxWidth: "100px" }}
+              style={{
+                maxWidth: "100px",
+                width: "50px",
+                height: "50px",
+                borderRadius: "50%",
+                objectFit: "cover"
+              }}
             />
           </a>
+
           <button
             className="navbar-toggler collapsed"
             type="button"
@@ -106,11 +111,12 @@ class Navbar extends React.Component {
             <span></span>
             <span></span>
           </button>
+
           <div
             className="navbar-collapse collapse justify-content-end"
             id="navbarDefault"
           >
-            <ul className="navbar-nav">
+            <ul className="navbar-nav" style={{ alignItems: "center" }}>
               <li className="nav-item">
                 <a className="nav-link js-scroll active" href="#home">
                   Home
@@ -129,6 +135,43 @@ class Navbar extends React.Component {
               <li className="nav-item">
                 <a className="nav-link js-scroll" href="#contact">
                   Contact
+                </a>
+              </li>
+
+              {/* Social icons on navbar (right side) */}
+              <li className="nav-item" style={{ marginLeft: 12 }}>
+                <a
+                  className="nav-link"
+                  href="https://github.com/krishnavemula28"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="GitHub"
+                  style={{ paddingRight: 8 }}
+                >
+                  <i className="ion-social-github" style={{ fontSize: 20 }}></i>
+                </a>
+              </li>
+
+              <li className="nav-item">
+                <a
+                  className="nav-link"
+                  href="https://www.linkedin.com/in/krishnateja2/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="LinkedIn"
+                  style={{ paddingRight: 8 }}
+                >
+                  <i className="ion-social-linkedin" style={{ fontSize: 20 }}></i>
+                </a>
+              </li>
+
+              <li className="nav-item">
+                <a
+                  className="nav-link"
+                  href="mailto:krishna.vemulaofficial@gmail.com"
+                  title="Email"
+                >
+                  <i className="ion-email" style={{ fontSize: 20 }}></i>
                 </a>
               </li>
             </ul>

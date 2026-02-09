@@ -5,58 +5,46 @@ class About extends React.Component {
   constructor() {
     super();
     this.state = {
+      // Keep these as "skills" because your template renders progress bars.
+      // Make them GenAI-focused and believable.
       skills: [
-        { id: "HTML5_skill", content: "HTML5", porcentage: "80%", value: "80" },
-        { id: "CSS3_skill", content: "CSS3", porcentage: "75%", value: "75" },
-        {
-          id: "JavaScript_skill",
-          content: "JavaScript",
-          porcentage: "90%",
-          value: "90"
-        },
-        { id: "PHP_skill", content: "PHP", porcentage: "70%", value: "70" },
-        {
-          id: "ReactJS_skill",
-          content: "ReactJS",
-          porcentage: "80%",
-          value: "80"
-        },
-        {
-          id: "Python_skill",
-          content: "Python",
-          porcentage: "75%",
-          value: "75"
-        },
-        {
-          id: "VanillaJS_skill",
-          content: "VanillaJS",
-          porcentage: "85%",
-          value: "85"
-        },
-        {
-          id: "Wordpress_skill",
-          content: "Wordpress",
-          porcentage: "80%",
-          value: "80"
-        }
+        { id: "Python", content: "Python" },
+        { id: "Java", content: "Java" },
+        { id: "cpp", content: "C++" },
+        { id: "SQL", content: "SQL" },
+        { id: "LLMs", content: "LLMs (GPT-4, LLaMA, BERT)" },
+        { id: "LangChain", content: "LangChain & LlamaIndex" },
+        { id: "RAG", content: "RAG + Semantic Search" },
+        { id: "HF", content: "Hugging Face Ecosystem" },
+        { id: "PyTorch", content: "PyTorch & TensorFlow" },
+        { id: "CV", content: "OpenCV & YOLO" },
+        { id: "NLP", content: "SpaCy & NLTK" },
+        { id: "VectorDB", content: "FAISS / Pinecone / Weaviate" },
+        { id: "FastAPI", content: "FastAPI + REST APIs" },
+        { id: "Docker", content: "Docker & Kubernetes" },
+        { id: "MLOps", content: "MLflow & Weights & Biases" },
+        { id: "Cloud", content: "AWS (SageMaker) / Azure / GCP" },
+        { id: "Data", content: "Pandas / Spark / Airflow" },
       ],
+
+      // Replace Lorem Ipsum with a strong About story.
       about_me: [
         {
-          id: "first-p-about",
+          id: "p1",
           content:
-            "Lorem ipsum pariatur consectetur laboris occaecat nulla aliqua irure ad deserunt duis. Eiusmod nulla cupidatat labore sint sit aute dolore irure nostrud ut incididunt. Anim laborum reprehenderit labore magna ut dolore quis irure. Labore ea duis deserunt ullamco irure fugiat deserunt ut nisi ea minim proident. Nisi consectetur do non magna duis aliqua minim minim veniam. In occaecat minim qui consequat elit mollit consectetur non id tempor. Amet adipisicing occaecat tempor culpa quis est duis."
+            "I’m Krishna Teja Vemula, a Generative AI Engineer focused on building production-grade LLM applications—RAG systems, semantic search, and AI assistants—that solve real business problems.",
         },
         {
-          id: "second-p-about",
+          id: "p2",
           content:
-            "Lorem ipsum pariatur consectetur laboris occaecat nulla aliqua irure ad deserunt duis. Eiusmod nulla cupidatat labore sint sit aute dolore irure nostrud ut incididunt. Anim laborum reprehenderit labore magna ut dolore quis irure. Labore ea duis deserunt ullamco irure fugiat deserunt ut nisi ea minim proident. Nisi consectetur do non magna duis aliqua minim minim veniam. In occaecat minim qui consequat elit mollit consectetur non id tempor. Amet adipisicing occaecat tempor culpa quis est duis."
+            "My core strengths include Python, PyTorch/TensorFlow, and Hugging Face for fine-tuning and evaluation, plus LangChain and vector databases (FAISS/Pinecone/Weaviate) to build grounded, reliable GenAI workflows.",
         },
         {
-          id: "third-p-about",
+          id: "p3",
           content:
-            "Lorem ipsum pariatur consectetur laboris occaecat nulla aliqua irure ad deserunt duis. Eiusmod nulla cupidatat labore sint sit aute dolore irure nostrud ut incididunt. Anim laborum reprehenderit labore magna ut dolore quis irure. Labore ea duis deserunt ullamco irure fugiat deserunt ut nisi ea minim proident. Nisi consectetur do non magna duis aliqua minim minim veniam. In occaecat minim qui consequat elit mollit consectetur non id tempor. Amet adipisicing occaecat tempor culpa quis est duis."
-        }
-      ]
+            "I’ve delivered end-to-end solutions from data pipelines and experimentation to deployment (FastAPI, Docker/Kubernetes) and monitoring (MLflow/W&B). I enjoy translating ambiguous problems into measurable outcomes and clean, scalable systems.",
+        },
+      ],
     };
   }
 
@@ -68,67 +56,75 @@ class About extends React.Component {
             <div className="col-sm-12">
               <div className="box-shadow-full">
                 <div className="row">
+                  {/* Left column: image + skills */}
                   <div className="col-md-6">
                     <div className="row">
                       <div
                         className="col-sm-6 col-md-5"
                         style={{ margin: "0 auto" }}
                       >
-                        <div
-                          className="about-img"
-                          style={{ textAlign: "center" }}
-                        >
+                        <div className="about-img" style={{ textAlign: "center" }}>
+                          {/* FIX: use the imported image */}
                           <img
+                            src={myImage}
                             className="img-fluid rounded b-shadow-a"
-                            alt=""
+                            alt="Krishna Teja Vemula"
                           />
                         </div>
                       </div>
                     </div>
+
                     <div className="skill-mf">
-                      {/* <p className="title-s">Skill</p> */}
-                      {this.state.skills.map(skill => {
-                        return (
-                          <React.Fragment key={skill.id}>
-                            <span>{skill.content}</span>{" "}
-                            <span className="pull-right">
-                              {skill.porcentage}
-                            </span>
-                            <div className="progress">
-                              <div
-                                className="progress-bar"
-                                role="progressbar"
-                                style={{ width: skill.porcentage }}
-                                aria-valuenow={skill.value}
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                              ></div>
-                            </div>
-                          </React.Fragment>
-                        );
-                      })}
+                      <p className="title-s">Skills</p>
+                      {this.state.skills.map((skill) => (
+                        <span key={skill.id} className="skill-tag">
+                          {skill.content}
+                        </span>
+                      ))}
                     </div>
+
+                    {/* Inline CSS for skill tags */}
+                    <style>{`
+                        .skill-tag {
+                          display: inline-block;
+                          background-color: #f5f5f5;
+                          color: #1e1e1e;
+                          padding: 6px 14px;
+                          margin: 4px;
+                          border-radius: 4px;
+                          font-size: 14px;
+                          font-weight: 500;
+                          box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                        }
+                      `}</style>
                   </div>
+
+                  {/* Right column: about text */}
                   <div className="col-md-6">
                     <div className="about-me pt-4 pt-md-0">
                       <div className="title-box-2">
                         <h5 className="title-left">About Me</h5>
                       </div>
-                      {this.state.about_me.map(content => {
-                        return (
-                          <p className="lead" key={content.id}>
-                            {content.content}
-                          </p>
-                        );
-                      })}
+
+                      {this.state.about_me.map((content) => (
+                        <p className="lead" key={content.id}>
+                          {content.content}
+                        </p>
+                      ))}
+
+                      {/* Optional: small highlight line */}
+                      <p className="lead" style={{ marginTop: 14 }}>
+                        <strong>Focus Areas:</strong> LLM Apps • RAG • Semantic Search • Agents • Multimodal AI • Deployment
+                      </p>
                     </div>
                   </div>
+                  {/* end right column */}
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </section >
     );
   }
 }

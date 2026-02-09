@@ -15,20 +15,19 @@ class Contact extends React.Component {
               <div className="contact-mf">
                 <div id="contact" className="box-shadow-full">
                   <div className="row">
+                    {/* LEFT: form */}
                     <div className="col-md-6">
                       <div className="title-box-2">
-                        <h5 className="title-left">Send A Message</h5>
+                        <h5 className="title-left">Send a Message</h5>
                       </div>
+
                       <div>
                         <form
-                          action="https://formspree.io/xdoeonlo"
+                          // IMPORTANT: replace this with YOUR Formspree form ID
+                          action="https://formspree.io/f/YOUR_FORM_ID"
                           method="POST"
                           className="contactForm"
                         >
-                          <div id="sendmessage">
-                            Your message has been sent. Thank you!
-                          </div>
-                          <div id="errormessage"></div>
                           <div className="row">
                             <div className="col-md-12 mb-3">
                               <div className="form-group">
@@ -38,12 +37,11 @@ class Contact extends React.Component {
                                   className="form-control"
                                   id="name"
                                   placeholder="Your Name"
-                                  data-rule="minlen:4"
-                                  data-msg="Please enter at least 4 chars"
+                                  required
                                 />
-                                <div className="validation"></div>
                               </div>
                             </div>
+
                             <div className="col-md-12 mb-3">
                               <div className="form-group">
                                 <input
@@ -52,12 +50,11 @@ class Contact extends React.Component {
                                   name="email"
                                   id="email"
                                   placeholder="Your Email"
-                                  data-rule="email"
-                                  data-msg="Please enter a valid email"
+                                  required
                                 />
-                                <div className="validation"></div>
                               </div>
                             </div>
+
                             <div className="col-md-12 mb-3">
                               <div className="form-group">
                                 <input
@@ -66,25 +63,23 @@ class Contact extends React.Component {
                                   name="subject"
                                   id="subject"
                                   placeholder="Subject"
-                                  data-rule="minlen:4"
-                                  data-msg="Please enter at least 8 chars of subject"
+                                  required
                                 />
-                                <div className="validation"></div>
                               </div>
                             </div>
+
                             <div className="col-md-12 mb-3">
                               <div className="form-group">
                                 <textarea
                                   className="form-control"
                                   name="message"
                                   rows="5"
-                                  data-rule="required"
-                                  data-msg="Please write something for us"
                                   placeholder="Message"
+                                  required
                                 ></textarea>
-                                <div className="validation"></div>
                               </div>
                             </div>
+
                             <div className="col-md-12">
                               <button
                                 type="submit"
@@ -95,42 +90,45 @@ class Contact extends React.Component {
                             </div>
                           </div>
                         </form>
+
+                        <p style={{ marginTop: 12, fontSize: 13, opacity: 0.85 }}>
+                          Tip: To enable the form, create a free Formspree form and replace{" "}
+                          <b>YOUR_FORM_ID</b>.
+                        </p>
                       </div>
                     </div>
+
+                    {/* RIGHT: contact + socials */}
                     <div className="col-md-6">
                       <div className="title-box-2 pt-4 pt-md-0">
                         <h5 className="title-left">Get in Touch</h5>
                       </div>
+
                       <div className="more-info">
                         <p className="lead">
-                          Whether you want to get in touch, talk about a project
-                          collaboration, or just say hi, I'd love to hear from
-                          you.
+                          I’m open to Generative AI / ML Engineer opportunities.
+                          If you want to collaborate, discuss a role, or talk about a project,
+                          feel free to reach out.
                           <br />
-                          Simply fill the from and send me an email.
+                          You can message me here or connect via LinkedIn / GitHub.
                         </p>
-                        {/* <!-- <ul class="list-ico">
-                                <li><span class="ion-ios-location"></span> 329 WASHINGTON ST BOSTON, MA 02108</li>
-                                <li><span class="ion-ios-telephone"></span> (617) 557-0089</li>
-                                <li><span class="ion-email"></span> contact@example.com</li>
-                                </ul> --> */}
                       </div>
+
                       <div className="socials">
                         <ul>
+                          {/* Email */}
                           <li>
-                            <a
-                              href=""
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
+                            <a href="mailto:krishna.vemulaofficial@gmail.com">
                               <span className="ico-circle">
-                                <i className="ion-social-codepen"></i>
+                                <i className="ion-email"></i>
                               </span>
                             </a>
                           </li>
+
+                          {/* GitHub */}
                           <li>
                             <a
-                              href=""
+                              href="https://github.com/krishnavemula28"
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -139,9 +137,11 @@ class Contact extends React.Component {
                               </span>
                             </a>
                           </li>
+
+                          {/* LinkedIn */}
                           <li>
                             <a
-                              href=""
+                              href="https://www.linkedin.com/in/krishnateja2/"
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -153,17 +153,21 @@ class Contact extends React.Component {
                         </ul>
                       </div>
                     </div>
+                    {/* end right */}
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
         <footer>
           <div className="container">
             <div className="row">
               <div className="col-sm-12">
                 <div className="copyright-box">
+                  {/* Optional footer text */}
+                  {/* <p className="copyright">© {new Date().getFullYear()} Krishna Teja Vemula</p> */}
                 </div>
               </div>
             </div>
